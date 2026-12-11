@@ -124,6 +124,11 @@ Báo cáo:
 
 ## Định hướng phát triển: Hệ thống Bot AI đa cấp độ và đa phong cách chơi
 
+> **Trạng thái 07/11/2026:** PR 1 đã triển khai và kiểm thử tại workspace; PR 2–4 chưa triển khai. Theo dõi tại
+> [`docs/plans/active/2026-11-07-he-bot-da-cap-do-phong-cach-elo.md`](docs/plans/active/2026-11-07-he-bot-da-cap-do-phong-cach-elo.md).
+> Model `selfplay_expert_v10` vòng 2 được giữ nguyên làm `expert_original`; hệ profile không sửa, train lại
+> hoặc ghi đè model này.
+
 Model Machine Learning hiện tại, huấn luyện bằng Behavior Cloning (kết hợp DAgger với chuyên gia quy tắc),
 đã đạt hiệu quả cao: thắng bot Rule-based **100/100 trận** trong các thử nghiệm hiện tại (80,3% số điểm,
 model `selfplay_expert_v10` vòng 2 – ADR-015). Đây là bot có năng lực cao nhất trong hệ thống, nhưng **chưa
@@ -152,13 +157,13 @@ nhau**, thay vì chỉ có một bot mạnh nhất:
 
 | Việc | Cách làm | Công cụ sẵn có |
 |---|---|---|
-| Bot nhiều trình độ | Lấy các model ở các mốc phát triển (`models/01_…` → `15_…`), và chỉnh độ "kỹ" lúc chạy: ngưỡng ra tay (`ACT_THRESHOLD`), temperature rút thăm, tỉ lệ model tự quyết nhảy | `models/README.md`, `RunMode`, `AIInputSystem` |
-| Bot nhiều phong cách | Đổi chuyên gia dạy (đập ngay / Set → Jump → Spike / thủ chắc), trọng số theo loại lượt, hoặc train theo dữ liệu một người chơi (`player_id`) | `ExpertDecide`, `expert_kill_weight`, `expert_quick_weight`, `controller_weight` |
-| Đo phong cách | Mô tả mỗi bot bằng thống kê lối chơi (tỉ lệ đập ngay, chuỗi Set → Jump → Spike, Bump, đứng yên, cách mất điểm); có thể phân cụm K-means | `spike_ai.eval_ingame` |
-| Xếp hạng Elo | Đấu vòng tròn giữa các bot bằng MatchRunner (không cửa sổ, ~1.000× thời gian thật, theo seed), cập nhật Elo sau mỗi trận | `MatchRunner.exe`, `spike_ai.selfplay` (build model riêng) |
-| Ghép đối thủ cho người chơi | Ước lượng Elo người chơi sau vài trận, chọn bot có Elo gần nhất; cập nhật dần theo kết quả | Log `Logs/v1` + Elo của bot |
+| Bot nhiều trình độ | Profile runtime dùng model v10 bất biến, giới hạn phản ứng/đón bóng, ngưỡng và nhảy | `BotProfile`, `ProfileTiming`, `AIInputSystem` (PR 1) |
+| Bot nhiều phong cách | Điều chỉnh trọng số hành động của profile; xác nhận bằng thống kê, không khẳng định phòng thủ chỉ vì nhiều Bump | `BotProfile`, log game (PR 1; chờ đánh giá) |
+| Đo phong cách | Tính tỉ lệ theo cơ hội nhận bóng/chạm bóng và khoảng tin cậy | `eval_ingame` + observer Arena (PR 2–3) |
+| Xếp hạng Elo | Đấu vòng tròn đổi sân trên seed riêng, công bố cả ma trận thắng–thua | Arena ML-vs-ML và script Elo (PR 2–3) |
+| Ghép đối thủ cho người chơi | Chỉ nghiên cứu sau khi thu đủ dữ liệu người-vs-bot | Giai đoạn sau PR 4 |
 
-- [ ] Chọn 4–6 bot ở các trình độ / phong cách khác nhau, ghi cấu hình của từng bot
+- [x] Tạo 6 profile ứng viên và ghi cấu hình; các cấp độ/phong cách chưa được xác nhận
 - [ ] Viết script đấu vòng tròn + tính Elo (seed cố định, đủ trận cho mỗi cặp)
 - [ ] Bảng phong cách của từng bot từ `eval_ingame`
 - [ ] Chọn bot theo Elo trong game (menu chọn độ khó hoặc tự ghép)

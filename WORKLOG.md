@@ -5,6 +5,15 @@
 
 ---
 
+## [2026-11-07]
+
+| Member | Task | Status | Output / Bằng chứng | Time |
+|---|---|---|---|---|
+| Codex | PR 1: profile runtime, trễ phản ứng và luật dự phòng | Done tại workspace, chưa tạo PR | Repo game: 6 profile, chọn qua biến môi trường; test cấu hình/lịch 6 case/45 assertion; test runtime 4 case/18 assertion; golden test v10 PASS; ba log baseline seed 30000000 khớp byte-for-byte. `scripts/check.ps1`: 163 test PASS | - |
+| Codex | Thăm dò timeout Rookie/Normal | Thử nghiệm sơ bộ | Normal ±20 px timeout 9/10 trận seed 30100010–30100019; đổi ±60 px, 10/10 kết thúc. Rookie ±70 px, 10/10 kết thúc. Ở bản cuối cả hai cùng ghi 19 điểm trong 10 trận gặp bot luật; chưa chứng minh phân cấp hoặc Elo. | - |
+
+**Việc tiếp theo:** PR 2 (Arena ML-vs-ML) và PR 3 (Elo, thống kê phong cách, hiệu chỉnh trên seed độc lập).
+
 ## [2026-10-23]
 
 | Member | Task | Status | Output / Bằng chứng | Time |

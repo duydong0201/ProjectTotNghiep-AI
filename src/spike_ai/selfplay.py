@@ -20,9 +20,12 @@ models/<run>/best/; đưa vào game chính là việc làm tay, sau khi đã xem
 import argparse
 import gzip
 import json
+import os
+import re
 import shutil
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -47,23 +50,117 @@ def game_paths(sp: dict) -> dict:
     }
 
 
+def default_workers() -> int:
+    """Số tiến trình MatchRunner chạy cùng lúc: chừa 2 nhân cho máy, tối đa 12 (đo 11/12: 8 tiến trình ~10x)."""
+    return max(1, min(12, (os.cpu_count() or 2) - 2))
+
+
+def split_seeds(matches: int, seed: int, workers: int) -> list[tuple[int, int]]:
+    """Chia `matches` trận (seed trận = seed + m) thành tối đa `workers` lô liền nhau: [(seed lô, số trận)].
+
+    MatchRunner gieo MỌI bộ random theo seed của từng trận, nên trận seed X cho ra đúng một file log dù chạy
+    trong lô nào - chạy song song giống hệt chạy tuần tự (đã kiểm bằng hash file).
+    """
+    workers = max(1, min(workers, matches))
+    base, extra = divmod(matches, workers)
+    chunks, start = [], 0
+    for k in range(workers):
+        n = base + (1 if k < extra else 0)
+        chunks.append((seed + start, n))
+        start += n
+    return chunks
+
+
+TONG_RE = re.compile(r"^TONG: (.+?) (\d+) - (\d+) (.+)$")
+
+
+def merge_totals(lines: list[str]) -> str:
+    """Cộng các dòng `TONG: <trái> L - R <phải>` của nhiều lô thành một dòng."""
+    if len(lines) == 1:
+        return lines[0]
+    left = right = 0
+    names = ("", "")
+    for line in lines:
+        m = TONG_RE.match(line)
+        if not m:
+            return " | ".join(lines)
+        names = (m.group(1), m.group(4))
+        left += int(m.group(2))
+        right += int(m.group(3))
+    return f"TONG: {names[0]} {left} - {right} {names[1]}"
+
+
 def run_matches(sp: dict, out_dir: Path, matches: int, seed: int, tag: str, expert_prob: float = 0.0) -> str:
-    """Gọi MatchRunner, trả về dòng TONG của nó. `expert_prob` > 0: chuyên gia điều khiển một phần lượt (ADR-015)."""
+    """Gọi MatchRunner, trả về dòng TONG. `expert_prob` > 0: chuyên gia điều khiển một phần lượt (ADR-015).
+
+    `selfplay.workers` (mặc định default_workers()) tiến trình chạy CÙNG LÚC, mỗi tiến trình một dải seed.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        str(game_paths(sp)["runner"]),
-        "--out", str(out_dir),
-        "--matches", str(matches),
-        "--max-frames", str(sp.get("max_frames", 54000)),
-        "--seed", str(seed),
-        "--tag", tag,
-        "--expert-prob", str(expert_prob),
-    ]  # fmt: skip
-    # Tham số thêm cho MỌI lần gọi (tự chơi lẫn đo), vd luật nhảy: ["--jump-after-set", "1.0"].
-    cmd += [str(a) for a in sp.get("runner_args", [])]
-    done = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
-    totals = [line for line in done.stdout.splitlines() if line.startswith("TONG")]
-    return totals[-1] if totals else done.stdout.strip().splitlines()[-1]
+    # Model bot ML nạp lúc chạy (file .bin, xem with_model) thay cho header đã biên dịch - khỏi build lại.
+    env = dict(os.environ)
+    env.pop("SPIKE_MODEL_FILE", None)
+    if sp.get("_model_file"):
+        env["SPIKE_MODEL_FILE"] = str(sp["_model_file"])
+
+    def one(chunk: tuple[int, int]) -> str:
+        chunk_seed, n = chunk
+        cmd = [
+            str(game_paths(sp)["runner"]),
+            "--out", str(out_dir),
+            "--matches", str(n),
+            "--max-frames", str(sp.get("max_frames", 54000)),
+            "--seed", str(chunk_seed),
+            "--tag", tag,
+            "--expert-prob", str(expert_prob),
+        ]  # fmt: skip
+        # Tham số thêm cho MỌI lần gọi (tự chơi lẫn đo), vd luật nhảy: ["--jump-after-set", "1.0"].
+        cmd += [str(a) for a in sp.get("runner_args", [])]
+        # Đối thủ sân trái là MODEL (file .bin) thay bot luật - xem with_opponent().
+        if sp.get("_left_model"):
+            cmd += ["--left-model", str(sp["_left_model"])]
+        done = subprocess.run(
+            cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True, env=env
+        )
+        totals = [line for line in done.stdout.splitlines() if line.startswith("TONG")]
+        return totals[-1] if totals else done.stdout.strip().splitlines()[-1]
+
+    chunks = split_seeds(matches, seed, int(sp.get("workers", default_workers())))
+    if len(chunks) == 1:
+        return one(chunks[0])
+    with ThreadPoolExecutor(max_workers=len(chunks)) as pool:
+        return merge_totals(list(pool.map(one, chunks)))
+
+
+def with_model(sp: dict, model_file: Path | None) -> dict:
+    """Bản sao `sp` cho bot ML (sân phải) dùng file model .bin; None = header đã biên dịch trong MatchRunner."""
+    return {**sp, "_model_file": str(model_file)} if model_file else sp
+
+
+def with_opponent(sp: dict, model: Path | None) -> dict:
+    """Bản sao `sp` cho MatchRunner dùng `model` (.bin) điều khiển sân trái; None = bot luật như cũ."""
+    return {**sp, "_left_model": str(model)} if model else sp
+
+
+def opponent_models(sp: dict) -> tuple[Path | None, Path | None]:
+    """(đối thủ lúc tự chơi, đối thủ lúc đo) theo `selfplay.opponent`.
+
+    opponent: rule  -> bot luật cả hai (mặc định, như trước).
+    opponent: model -> sân trái do model điều khiển (đối thủ mạnh hơn bot luật đã bão hoà):
+        opponent_model       .bin đối thủ tự chơi ban đầu (vd model tốt nhất lần chạy trước)
+        eval_opponent_model  .bin đối thủ CỐ ĐỊNH lúc đo, để % điểm mọi vòng so được với nhau
+                             (mặc định = opponent_model)
+        opponent_follows_best: true -> giữ được model mới thì đối thủ tự chơi đổi thành nó
+    """
+    if sp.get("opponent", "rule") == "rule":
+        return None, None
+    if sp.get("opponent") != "model":
+        raise ValueError(f"selfplay.opponent phải là 'rule' hoặc 'model', không phải {sp.get('opponent')!r}")
+    play = Path(sp["opponent_model"])
+    evaluate = Path(sp.get("eval_opponent_model", play))
+    for path in (play, evaluate):
+        if not path.exists():
+            raise FileNotFoundError(f"Không thấy model đối thủ: {path}")
+    return play, evaluate
 
 
 def compress_logs(folder: Path) -> None:
@@ -174,6 +271,10 @@ def run(
     best_dir = run_dir / "best"
     best_dir.mkdir(parents=True, exist_ok=True)
     paths = game_paths(sp)
+    play_opp, eval_opp = opponent_models(sp)
+    if eval_opp:
+        print(f"== Đối thủ sân trái: model {play_opp.name} khi tự chơi, {eval_opp} khi đo")
+    sp_eval = with_opponent(sp, eval_opp)
 
     # Model xuất phát: model đang có ở GeneratedAuto, chưa có thì lấy model của game chính.
     if not paths["auto_header"].exists():
@@ -181,11 +282,16 @@ def run(
     shutil.copyfile(paths["auto_header"], best_dir / HEADER_NAME)
     print("== Đo model xuất phát")
     build_runner(sp)
-    best = score_ml(sp, run_dir / "eval" / "start")
+    # selfplay.reload_model_file (mặc định bật): model mới nạp bằng file .bin lúc chạy (SPIKE_MODEL_FILE),
+    # không chép header + build lại mỗi vòng. Header của model tốt nhất được cài + build MỘT lần lúc cuối.
+    use_bin = bool(sp.get("reload_model_file", True))
+    best_file: Path | None = None  # None = model xuất phát (header đã biên dịch)
+    installed_best = True
+    best = score_ml(sp_eval, run_dir / "eval" / "start")
     print(f"   bot ML thắng {best['pct_diem_thang']:.1f}% điểm")
     # Bộ trận XÁC NHẬN (confirm_seed): chọn model trên bộ đo chính (eval_seed) rồi kiểm lại trên bộ này,
     # vì chọn cái cao nhất trên CÙNG một bộ đo thì con số được chọn bị thổi phồng (ADR-015).
-    confirm_sp = {**sp, "eval_seed": sp["confirm_seed"]} if sp.get("confirm_seed") is not None else None
+    confirm_sp = {**sp_eval, "eval_seed": sp["confirm_seed"]} if sp.get("confirm_seed") is not None else None
     best_confirm = score_ml(confirm_sp, run_dir / "eval" / "start_confirm") if confirm_sp else None
     if best_confirm:
         print(f"   bộ xác nhận: {best_confirm['pct_diem_thang']:.1f}% điểm")
@@ -204,22 +310,30 @@ def run(
         print(f"\n== Vòng {it}/{n_iter}")
         iter_logs = auto_logs / f"iter_{stamp}_{it:02d}"
         total = run_matches(
-            sp, iter_logs, sp["matches_per_iteration"], seed_base + it, f"it{it:02d}", sp.get("expert_prob", 0.0)
+            with_model(with_opponent(sp, play_opp), best_file),
+            iter_logs,
+            sp["matches_per_iteration"],
+            seed_base + it,
+            f"it{it:02d}",
+            sp.get("expert_prob", 0.0),
         )
         compress_logs(iter_logs)
         print(f"   tự chơi: {total}")
         cfg_path = train_config(cfg, run_dir, it)
         model = train_candidate(cfg_path, f"{cfg['run_name']}_iter{it:02d}")
         header = export_cpp.export(model, run_dir / f"iter{it:02d}")
-        install_header(header, sp)
-        build_runner(sp)
-        cand = score_ml(sp, run_dir / "eval" / f"iter{it:02d}")
+        cand_file = header.with_suffix(".bin") if use_bin and header.with_suffix(".bin").exists() else None
+        if cand_file is None:
+            install_header(header, sp)
+            build_runner(sp)
+        cand = score_ml(with_model(sp_eval, cand_file), run_dir / "eval" / f"iter{it:02d}")
         # keep_all: giữ model mọi vòng (chọn theo tiêu chí khác % điểm, vd lối chơi đa dạng), chọn tay sau.
-        kept = sp.get("keep_all", False) or decide(best["pct_diem_thang"], cand["pct_diem_thang"],
-                                                   float(sp.get("min_gain", 0.0)))
+        kept = sp.get("keep_all", False) or decide(
+            best["pct_diem_thang"], cand["pct_diem_thang"], float(sp.get("min_gain", 0.0))
+        )
         cand_confirm = None
         if kept and confirm_sp:
-            cand_confirm = score_ml(confirm_sp, run_dir / "eval" / f"iter{it:02d}_confirm")
+            cand_confirm = score_ml(with_model(confirm_sp, cand_file), run_dir / "eval" / f"iter{it:02d}_confirm")
             kept = sp.get("keep_all", False) or cand_confirm["pct_diem_thang"] >= best_confirm["pct_diem_thang"]
             new_pct, old_pct = cand_confirm["pct_diem_thang"], best_confirm["pct_diem_thang"]
             print(f"   bộ xác nhận: {new_pct:.1f}% (đang giữ {old_pct:.1f}%)")
@@ -230,7 +344,17 @@ def run(
             best_confirm = cand_confirm
             shutil.copyfile(header, best_dir / HEADER_NAME)
             (best_dir / "model.txt").write_text(str(model), encoding="utf-8")
-        else:
+            if cand_file is not None:
+                best_file = best_dir / cand_file.name
+                shutil.copyfile(cand_file, best_file)
+                installed_best = False
+            if play_opp and sp.get("opponent_follows_best", False) and header.with_suffix(".bin").exists():
+                # Đối thủ tự chơi mạnh dần theo model tốt nhất; đối thủ lúc đo vẫn cố định.
+                play_opp = best_dir / header.with_suffix(".bin").name
+                if best_file != play_opp:
+                    shutil.copyfile(header.with_suffix(".bin"), play_opp)
+                print(f"   đối thủ tự chơi vòng sau = model vừa giữ ({play_opp})")
+        elif cand_file is None:
             install_header(best_dir / HEADER_NAME, sp)
             build_runner(sp)
         history.append(
@@ -249,6 +373,10 @@ def run(
             print(f"   {rejected_in_a_row} vòng liền không giữ được model nào -> dừng")
             break
 
+    if not installed_best:
+        # Vòng lặp dùng file .bin: cài header model tốt nhất vào GeneratedAuto + build MatchRunner một lần.
+        install_header(best_dir / HEADER_NAME, sp)
+        build_runner(sp)
     _log(cfg["run_name"], run_dir.name, history)
     print(f"\nXong. Model tốt nhất: {best_dir}. Lịch sử: {run_dir / 'history.json'}")
     return {"run_dir": str(run_dir), "history": history}

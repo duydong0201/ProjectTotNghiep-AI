@@ -704,4 +704,3 @@ def test_quick_spike_possession_marks_first_touch_spikes_even_without_point():
 
 def test_set_then_spike_is_not_a_quick_spike():
     assert not train_module.quick_spike_possession_mask(_kill_log(), "opponent").any()
-

@@ -273,3 +273,46 @@ def test_load_dirs_skips_feature_dump_files(tmp_path):
     pd.DataFrame({"frame": [0, 1], "agent": [0, 3], "f0": [1.0, 2.0]}).to_csv(tmp_path / "match_feat.csv", index=False)
     df = load_dirs([tmp_path], expected_version="v1")
     assert "agent" not in df.columns
+
+
+def _v3_log(n=6):
+    """Mot log v3 (core moi) toi thieu: v2 + 16 cot chi so/the luc/pha nhay."""
+    from spike_ai.data import adapt_version
+    from spike_ai.schema import load_spec, raw_column_names
+
+    df = adapt_version(_v1_log(n), "v1", "v2")
+    for c in raw_column_names(load_spec("v3")):
+        if c not in df.columns:
+            df[c] = 100.0
+    df["schema_version"] = 3
+    return df[raw_column_names(load_spec("v3"))]
+
+
+def test_detect_version_recognises_v3():
+    from spike_ai.schema import detect_version, validate_columns
+
+    df = _v3_log()
+    assert detect_version(df.columns) == "v3"
+    validate_columns(df, "v3")
+
+
+def test_adapt_v3_down_to_v2_and_v1_drops_the_new_columns():
+    from spike_ai.data import adapt_version
+    from spike_ai.schema import load_spec, raw_column_names
+
+    v3 = _v3_log()
+    as_v2 = adapt_version(v3, "v3", "v2")
+    assert list(as_v2.columns) == raw_column_names(load_spec("v2"))
+    assert set(as_v2["schema_version"].unique()) == {2}
+    as_v1 = adapt_version(v3, "v3", "v1")
+    assert list(as_v1.columns) == raw_column_names(load_spec("v1"))
+    assert set(as_v1["schema_version"].unique()) == {1}
+
+
+def test_load_dirs_reads_v3_logs_as_v1(tmp_path):
+    from spike_ai.data import load_dirs
+
+    _v3_log().assign(match_id="m_v3").to_csv(tmp_path / "c_v3.csv", index=False)
+    out = load_dirs([tmp_path], expected_version="v1")
+    assert "p_atk" not in out.columns
+    assert set(out["schema_version"].unique()) == {1}

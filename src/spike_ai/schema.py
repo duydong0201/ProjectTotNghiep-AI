@@ -11,6 +11,7 @@ SCHEMA_FILES = {
     "v0": "legacy_v0.json",
     "v1": "feature_spec.v1.json",
     "v2": "feature_spec.v2.json",
+    "v3": "feature_spec.v3.json",  # core mới (SimulationRuntime): v2 + 16 cột chỉ số/thể lực/pha nhảy
 }
 
 
@@ -43,6 +44,9 @@ def detect_version(columns) -> str:
         return "v0"
     if "schema_version" not in columns:
         raise ValueError(f"Không nhận diện được format log. Header: {columns}")
+    # v3 = v2 + cột chỉ số nhân vật... (core mới), nhận ra bằng p_atk
+    if "p_atk" in columns:
+        return "v3"
     # v2 = v1 + cột rally_last_touch_kind (thêm ở cuối, xem DatasetLogger.cpp)
     return "v2" if "rally_last_touch_kind" in columns else "v1"
 
@@ -52,7 +56,7 @@ def validate_columns(df: pd.DataFrame, version: str) -> None:
     missing = [c for c in raw_column_names(load_spec(version)) if c not in df.columns]
     if missing:
         raise ValueError(f"Log thiếu cột theo schema {version}: {missing}")
-    expected_value = {"v1": 1, "v2": 2}.get(version)
+    expected_value = {"v1": 1, "v2": 2, "v3": 3}.get(version)
     if expected_value is not None:
         versions = set(df["schema_version"].unique())
         if versions != {expected_value}:

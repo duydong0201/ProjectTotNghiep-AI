@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 from .paths import resolve
-from .schema import detect_version, load_spec, validate_columns
+from .schema import detect_version, load_spec, raw_column_names, validate_columns
 
 NO_EVENT = "None"
 POS_COLUMNS = ["PlayerPosX", "PlayerPosY", "BotPosX", "BotPosY"]
@@ -109,6 +109,13 @@ def adapt_version(df: pd.DataFrame, source: str, target: str) -> pd.DataFrame:
     """
     if source == target:
         return df
+    if source == "v3" and target in ("v1", "v2"):
+        # v3 (core mới) = 37 cột v2 + cột chỉ số/thể lực/pha nhảy ở cuối. Hạ xuống v2 chỉ là bỏ
+        # các cột thêm; 27 feature của v2 (và 21 của v1) không dùng chúng.
+        extra = [c for c in raw_column_names(load_spec("v3")) if c not in raw_column_names(load_spec("v2"))]
+        out = df.drop(columns=[c for c in extra if c in df.columns])
+        out["schema_version"] = 2
+        return adapt_version(out, "v2", target)
     if {source, target} != {"v1", "v2"}:
         raise ValueError(f"Không chuyển được schema {source} -> {target}")
 

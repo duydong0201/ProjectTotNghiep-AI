@@ -1,0 +1,58 @@
+# Vong 2 tren core moi: DOI THU MANH HON. Bot luat da bao hoa (model selfplay_core_v1 vong 3 thang 300-0),
+# nen san trai do MODEL dieu khien (MatchRunner --left-model):
+# - tu choi: doi thu = model tot nhat hien tai, manh dan theo vong (opponent_follows_best)
+# - do: doi thu CO DINH = selfplay_core_v1 vong 3 (model dang cai trong game), de % diem moi vong so duoc voi nhau
+# Do 11/12/2026: cung model hai san, chi so bang nhau -> trai 59 - 148 phai (core bat doi xung: Bump san trai la
+# chuyen bong cho minh, giao tan cong chi cho PLAYER), nen ~70% la muc "ngang tay" voi chinh no.
+# Chon model theo % diem thang (keep_all: false), khong giu het nhu v1.
+run_name: selfplay_core_v2
+schema: v1
+data_dirs:
+  - F:/DoAnTotNghiep/SpikeMerged/Logs/auto
+agent: [player, opponent]
+targets: [action]
+frames_around_action: 20
+label_shift: 1
+
+train_on_controllers: [expert]   # core moi chua co log nguoi choi: hoc tu luot chuyen gia
+controller_weight:
+  expert: 1.0
+expert_kill_weight: 6.0
+expert_quick_weight: 6.0
+
+split:
+  group_by: match
+  dev_mode: none
+  dev_ratio: 0
+  holdout_ratio: 0
+  salt: spike-ai-split-v1
+seed: 42
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 14
+    min_samples_leaf: 10
+
+selfplay:
+  game_dir: F:/DoAnTotNghiep/SpikeMerged
+  runner: build/runner/RelWithDebInfo/MatchRunner.exe
+  build_dir: build
+  vcvars: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Auxiliary/Build/vcvars64.bat
+  auto_logs: F:/DoAnTotNghiep/SpikeMerged/Logs/auto
+  iterations: 5
+  expert_prob: 0.5
+  matches_per_iteration: 50
+  max_frames: 54000
+  eval_matches: 50
+  eval_seed: 3400000          # bo do vong 2 (doi thu la model)
+  confirm_seed: 3500000
+  min_gain: 0.0
+  keep_last_iterations: 3
+  stop_after_rejections: 0
+  keep_all: false
+  opponent: model
+  opponent_model: F:/DoAnTotNghiep/ProjectTotNghiep-AI/models/selfplay_core_v1_20261211-004900/iter03/spike_ai_action_random_forest.bin
+  eval_opponent_model: F:/DoAnTotNghiep/ProjectTotNghiep-AI/models/selfplay_core_v1_20261211-004900/iter03/spike_ai_action_random_forest.bin
+  opponent_follows_best: true
+  runner_args: ["--model-decides-jump", "1", "--expert-quick-spike", "0.5",
+                "--expert-ground-after-set", "0", "--expert-air-strong", "1"]

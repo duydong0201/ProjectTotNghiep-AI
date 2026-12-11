@@ -10,12 +10,16 @@ Sinh ra exports/spike_ai_<target>_<model>.h gồm:
     - PredictIndex(const float* x)       : index class có xác suất cao nhất
     - RunGoldenTest()                    : so sánh với kết quả Python (phải trả về true)
 
+Kèm theo là file .bin cùng tên: cùng model đó ở dạng dữ liệu, game nạp lúc chạy nên đổi model
+không phải build lại (xem render_model_file).
+
 Cây được lưu dạng bảng (node -> left/right/feature/threshold) và duyệt bằng vòng lặp,
 giống hệt cách sklearn dự đoán: đi sang trái nếu x[feature] <= threshold.
 """
 
 import argparse
 import re
+import struct
 from pathlib import Path
 
 import joblib
@@ -25,6 +29,9 @@ from .models import EXPORTABLE
 from .paths import resolve
 
 GOLDEN_TOLERANCE = 1e-5
+# File model nhị phân game đọc lúc chạy. Đổi bố cục thì tăng version và sửa Source/AI/ModelFile.cpp bên game.
+MODEL_FILE_MAGIC = b"SPKM"
+MODEL_FILE_VERSION = 1
 
 
 def _trees(model):
@@ -197,6 +204,37 @@ def render_header(bundle: dict, tables: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def _f32(values) -> bytes:
+    """float32 làm tròn qua 9 chữ số giống `_float_literal`, để file và header cho cùng từng bit."""
+    return np.array([float(f"{float(v):.9g}") for v in np.ravel(values)], dtype="<f4").tobytes()
+
+
+def render_model_file(bundle: dict, tables: list[dict]) -> bytes:
+    """Bố cục (little-endian):
+
+    magic "SPKM"; u32 version, n_features, n_classes, n_trees, n_golden
+    chuỗi (u16 độ dài + utf-8): schema, n_features tên feature, n_classes tên class
+    mỗi cây: u32 n_nodes; n_nodes * (i32 left, i32 right, i32 feature, f64 threshold);
+             f32[n_nodes * n_classes] xác suất
+    f32[n_golden * n_features] golden X; f32[n_golden * n_classes] golden proba
+    """
+    features, classes = bundle["features"], bundle["classes"]
+    golden_x, golden_proba = bundle["golden_X"], bundle["golden_proba"]
+    out = bytearray(MODEL_FILE_MAGIC)
+    out += struct.pack("<5I", MODEL_FILE_VERSION, len(features), len(classes), len(tables), len(golden_x))
+    for text in (bundle["schema"], *features, *classes):
+        raw = str(text).encode("utf-8")
+        out += struct.pack("<H", len(raw)) + raw
+    for tb in tables:
+        out += struct.pack("<I", len(tb["left"]))
+        for left, right, feat, th in zip(tb["left"], tb["right"], tb["feature"], tb["threshold"], strict=True):
+            is_leaf = left == -1
+            out += struct.pack("<3id", left, right, 0 if is_leaf else feat, 0.0 if is_leaf else th)
+        out += _f32(tb["proba"])
+    out += _f32(golden_x) + _f32(golden_proba)
+    return bytes(out)
+
+
 def export(model_path: str | Path, out_dir: str | Path) -> Path:
     bundle = joblib.load(resolve(model_path))
     if bundle["model_name"] not in EXPORTABLE:
@@ -214,12 +252,15 @@ def export(model_path: str | Path, out_dir: str | Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"spike_ai_{bundle['target']}_{bundle['model_name']}.h"
     out_path.write_text(render_header(bundle, tables), encoding="utf-8")
+    bin_path = out_path.with_suffix(".bin")
+    bin_path.write_bytes(render_model_file(bundle, tables))
 
     n_nodes = sum(len(t["left"]) for t in tables)
     print(
         f"Đã export {out_path} ({len(tables)} cây, {n_nodes} node, "
         f"{out_path.stat().st_size / 1024:.0f} KB). Golden test Python: OK"
     )
+    print(f"Đã export {bin_path} ({bin_path.stat().st_size / 1024:.0f} KB) cho game đọc lúc chạy")
     return out_path
 
 

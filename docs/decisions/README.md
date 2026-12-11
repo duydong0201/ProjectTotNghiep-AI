@@ -47,3 +47,4 @@ Không cần ADR cho chi tiết nhỏ như tên biến hay một hyperparameter.
 | [013](adr-013-evaluate-with-game-policy.md) | Đo model bằng đúng cách bot ra quyết định trong game, trên mọi frame | Accepted |
 | [014](adr-014-self-imitation-selfplay.md) | Vòng tự học tự động: bot ML học từ những pha chính nó thắng | Accepted |
 | [015](adr-015-scoring-expert-dagger.md) | Chuyên gia ghi điểm bằng quy tắc làm người dạy cho DAgger tự động | Accepted |
+| [016](adr-016-bot-profiles-v10.md) | Profile điều khiển bên ngoài model v10 bất biến | Accepted |

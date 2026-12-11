@@ -1,5 +1,6 @@
 """Test vong tu hoc: giu model tot hon, tra lai model cu khi model moi kem hon; khong dong toi game chinh."""
 
+import types
 from pathlib import Path
 
 import pytest
@@ -214,3 +215,101 @@ def test_max_minutes_stops_before_starting_a_new_iteration(fake_game, monkeypatc
     monkeypatch.setattr(selfplay.time, "monotonic", lambda: next(clock))
     out = selfplay.run(str(cfg), iterations=5, max_minutes=5)
     assert [h["iteration"] for h in out["history"]] == [0, 1]
+
+
+def test_opponent_is_rule_bot_by_default():
+    assert selfplay.opponent_models({}) == (None, None)
+    assert selfplay.with_opponent({"a": 1}, None) == {"a": 1}
+
+
+def test_model_opponent_uses_fixed_eval_model(tmp_path):
+    play, fixed = tmp_path / "play.bin", tmp_path / "fixed.bin"
+    play.write_bytes(b"x")
+    fixed.write_bytes(b"x")
+    sp = {"opponent": "model", "opponent_model": str(play), "eval_opponent_model": str(fixed)}
+    assert selfplay.opponent_models(sp) == (play, fixed)
+    # khong ghi eval_opponent_model -> do bang chinh doi thu tu choi
+    assert selfplay.opponent_models({"opponent": "model", "opponent_model": str(play)}) == (play, play)
+
+
+def test_model_opponent_must_exist(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        selfplay.opponent_models({"opponent": "model", "opponent_model": str(tmp_path / "khong_co.bin")})
+    with pytest.raises(ValueError):
+        selfplay.opponent_models({"opponent": "nguoi"})
+
+
+def test_run_matches_passes_left_model(tmp_path, monkeypatch):
+    seen = {}
+
+    def fake_run(cmd, **kwargs):
+        seen["cmd"] = cmd
+        return types.SimpleNamespace(stdout="TONG: model trai 1 - 15 bot ML\n")
+
+    monkeypatch.setattr(selfplay.subprocess, "run", fake_run)
+    sp = {"game_dir": str(tmp_path)}
+    selfplay.run_matches(selfplay.with_opponent(sp, tmp_path / "opp.bin"), tmp_path / "o", 1, 5, "t")
+    assert seen["cmd"][-2:] == ["--left-model", str(tmp_path / "opp.bin")]
+    selfplay.run_matches(sp, tmp_path / "o", 1, 5, "t")
+    assert "--left-model" not in seen["cmd"]
+
+
+def test_split_seeds_covers_every_match_once():
+    chunks = selfplay.split_seeds(50, 1000, 12)
+    seeds = [s + k for s, n in chunks for k in range(n)]
+    assert seeds == list(range(1000, 1050))
+    assert len(chunks) == 12
+    assert selfplay.split_seeds(3, 7, 12) == [(7, 1), (8, 1), (9, 1)]  # khong tao lo rong
+
+
+def test_merge_totals_adds_scores():
+    lines = ["TONG: model trai 3 - 15 bot ML", "TONG: model trai 10 - 7 bot ML"]
+    assert selfplay.merge_totals(lines) == "TONG: model trai 13 - 22 bot ML"
+    assert selfplay.merge_totals(["TONG: bot luat 1 - 2 bot ML"]) == "TONG: bot luat 1 - 2 bot ML"
+
+
+def test_run_matches_runs_seed_ranges_in_parallel_with_model_file(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_run(cmd, **kwargs):
+        calls.append(
+            (cmd[cmd.index("--seed") + 1], cmd[cmd.index("--matches") + 1], kwargs["env"].get("SPIKE_MODEL_FILE"))
+        )
+        return types.SimpleNamespace(stdout="TONG: bot luat 1 - 15 bot ML\n")
+
+    monkeypatch.setattr(selfplay.subprocess, "run", fake_run)
+    sp = selfplay.with_model({"game_dir": str(tmp_path), "workers": 4}, tmp_path / "m.bin")
+    total = selfplay.run_matches(sp, tmp_path / "o", 10, 100, "t")
+    assert total == "TONG: bot luat 4 - 60 bot ML"
+    assert sorted(calls) == [("100", "3", str(tmp_path / "m.bin")), ("103", "3", str(tmp_path / "m.bin")),
+                             ("106", "2", str(tmp_path / "m.bin")), ("108", "2", str(tmp_path / "m.bin"))]  # fmt: skip
+
+
+def test_loop_uses_model_file_and_builds_once_at_the_end(fake_game, monkeypatch):
+    """Header kem file .bin: vong lap nap .bin (SPIKE_MODEL_FILE), chi cai header + build mot lan luc cuoi."""
+    game, cfg = fake_game
+    builds, seen = [], []
+    monkeypatch.setattr(selfplay, "build_runner", lambda sp: builds.append(1))
+
+    def fake_export(model, out_dir):
+        out = Path(out_dir) / selfplay.HEADER_NAME
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(f"model {Path(model).stem}", encoding="utf-8")
+        out.with_suffix(".bin").write_text(f"bin {Path(model).stem}", encoding="utf-8")
+        return out
+
+    monkeypatch.setattr(selfplay.export_cpp, "export", fake_export)
+    scores = iter([40.0, 45.0, 43.0])
+
+    def fake_score(sp, d):
+        seen.append(sp.get("_model_file"))
+        return {"pct_diem_thang": next(scores)}
+
+    monkeypatch.setattr(selfplay, "score_ml", fake_score)
+    out = selfplay.run(str(cfg), iterations=2)
+    assert [h["kept"] for h in out["history"]] == [True, True, False]
+    assert seen[0] is None  # model xuat phat: header da bien dich
+    assert Path(seen[1]).parent.name == "iter01" and Path(seen[1]).suffix == ".bin"
+    assert len(builds) == 2  # dau tien (model xuat phat) + mot lan luc cuoi
+    auto = (game / "Source/AI/GeneratedAuto" / selfplay.HEADER_NAME).read_text(encoding="utf-8")
+    assert auto == "model train_iter01"

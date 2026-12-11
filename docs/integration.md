@@ -1,5 +1,10 @@
 # Tích hợp model vào game C++ và kết nối hai repo
 
+> PR 1 profile: game đọc `SPIKE_BOT_PROFILE` lúc khởi động, mặc định vẫn chạy v10 legacy.
+> `V10BaselineRunner` là target riêng dùng header `Source/AI/Generated/` và kiểm hash v10;
+> `MatchRunner` cũ vẫn có thể dùng model khác trong `GeneratedAuto/`. Hướng dẫn và các ID profile
+> nằm tại `ProjectTotNghiep/docs/ai-changes/README.md`. Không sửa header model để đổi profile.
+
 ## 1. Hai repo nói chuyện với nhau qua 3 thứ
 
 ```text
@@ -112,3 +117,10 @@ git submodule update --remote External/AI
 
 Nếu dùng submodule, CMake của game có thể include thẳng `External/AI/exports/` thay vì copy tay.
 Khi đó cần bỏ `exports/**` khỏi `.gitignore` của repo AI và commit các file .h đã chọn.
+
+## Đưa model vào game bằng file (không build lại)
+
+`python -m spike_ai.export_cpp --model models/<run>/action__random_forest.joblib --out exports/<ten>` tạo cả
+`.h` và `.bin`. Chép file `.bin` thành `Content/ai/spike_model.bin` bên repo game (và thư mục `Content` cạnh
+file exe nếu không build lại), rồi mở lại game. Game kiểm tra schema, thứ tự feature, tên lớp và golden test
+trước khi dùng.
