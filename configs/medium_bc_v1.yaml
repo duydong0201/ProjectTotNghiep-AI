@@ -1,0 +1,34 @@
+# Bot MEDIUM (kế hoạch 2026-12-13-danh-gia-nguoi-choi-va-3-muc-bot.md, bước 1).
+# Đo 14/12: chuyên gia "nới" (--expert-style relaxed) vẫn thắng bot luật 450-1 / 30 trận, nên học RIÊNG nó
+# sẽ ra gần bằng Hard. Medium = behavior cloning TRỘN hai người dạy trên cùng các trận:
+#   - rule_bot: bot luật sân trái (như Easy)
+#   - expert  : chuyên gia nới điều khiển sân phải mọi lượt (--expert-prob 1 --expert-style relaxed)
+# Tỉ lệ trộn chỉnh bằng controller_weight.expert (script train_medium.py thử vài giá trị, chọn bản có
+# % điểm trước bot luật nằm giữa Easy ~45% và Hard ~99%).
+# Dữ liệu: 200 trận seed 9200000.. (không trùng bộ đo 4200000 / 4300000 / 100000).
+run_name: medium_bc_v1
+schema: v1
+data_dirs:
+  - F:/DoAnTotNghiep/SpikeMerged/Logs/medium_bc_v1
+agent: [player, opponent]
+targets: [action]
+frames_around_action: 20
+label_shift: 1
+
+train_on_controllers: [rule_bot, expert]
+controller_weight:
+  rule_bot: 1.0
+  expert: 1.0
+
+split:
+  group_by: match
+  dev_mode: none
+  dev_ratio: 0
+  holdout_ratio: 0
+  salt: spike-ai-split-v1
+seed: 42
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 14
+    min_samples_leaf: 10

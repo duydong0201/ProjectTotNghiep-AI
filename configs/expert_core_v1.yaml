@@ -1,0 +1,53 @@
+# Bot EXPERT tren core moi (15/12/2026): manh hon Hard (selfplay_core_v2 vong 1), hoc tu chuyen gia ghi diem.
+# Chay: python scripts/train_expert_core.py --config configs/expert_core_v1.yaml
+#
+# Khac cac lan selfplay_core v2-v4 (khong vuot duoc v2 vong 1):
+# - DO bang doi thu san trai = CHUYEN GIA (--left-expert 1). Do cu dung model san trai, ma san trai yeu san
+#   (core bat doi xung) nen bao hoa. Hard chi ghi 6,9% diem truoc chuyen gia -> con nhieu cho de tien.
+# - Chi hoc luot chuyen gia o SAN PHAI (agent: opponent) - bot trong game luon o san phai, san trai co co
+#   che Bump khac (chuyen bong cho minh).
+# - Tu choi: san trai luan phien chuyen gia / bot luat de gap nhieu kieu bong; du lieu CONG DON moi vong.
+# - Rung lon hon Hard (14/100) vi du lieu nhieu hon; van schema v1 21 feature (C++ MlFeaturesV1).
+run_name: expert_core_v1
+schema: v1
+data_dirs: []                 # script dien thu muc log tu choi cua lan chay nay
+agent: [opponent]
+targets: [action]
+frames_around_action: 20
+label_shift: 1
+
+train_on_controllers: [expert]
+controller_weight:
+  expert: 1.0
+expert_kill_weight: 6.0
+expert_quick_weight: 6.0
+
+split:
+  group_by: match
+  dev_mode: none
+  dev_ratio: 0
+  holdout_ratio: 0
+  salt: spike-ai-split-v1
+seed: 42
+models:
+  random_forest:
+    n_estimators: 120
+    max_depth: 18
+    min_samples_leaf: 5
+
+expert:
+  start_model: F:/DoAnTotNghiep/ProjectTotNghiep-AI/models/selfplay_core_v2_20261211-020031/iter01/spike_ai_action_random_forest.bin
+  game_dir: F:/DoAnTotNghiep/SpikeMerged
+  runner: build/runner/RelWithDebInfo/MatchRunner.exe
+  logs: F:/DoAnTotNghiep/SpikeMerged/Logs/expert_core_v1
+  iterations: 6
+  matches_per_iteration: 200   # moi vong: 1/2 trai = chuyen gia, 1/2 trai = bot luat
+  expert_prob: 0.5             # DAgger: chuyen gia cam 50% luot cua bot phai, model cam phan con lai
+  max_frames: 54000
+  # Tham so cua chuyen gia khi sinh du lieu (nhu selfplay_core_v2) + cai dat game (--ml-quick-spike 0.5)
+  play_args: ["--model-decides-jump", "1", "--expert-quick-spike", "0.5", "--expert-ground-after-set", "0",
+              "--expert-air-strong", "1", "--ml-quick-spike", "0.5"]
+  game_args: ["--ml-quick-spike", "0.5"]   # luc do: dung nhu MyGame / skill_sim.GAME_ARGS
+  eval_matches: 200
+  eval_seed: 9300000
+  confirm_seed: 9400000

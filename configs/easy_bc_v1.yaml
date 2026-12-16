@@ -1,0 +1,31 @@
+# Bot EASY (kế hoạch 2026-12-13-danh-gia-nguoi-choi-va-3-muc-bot.md, bước 1).
+# Behavior cloning THUẦN từ bot luật của lõi: chỉ học nhãn ở lượt bot luật điều khiển (rule_bot),
+# không self-play, không chuyên gia. Mục tiêu là bot yếu hơn Medium, không phải bot mạnh nhất.
+# Dữ liệu: MatchRunner, sân trái = bot luật (người dạy), sân phải = model Hard (v2 vòng 1) làm đối thủ,
+# 200 trận seed 9100000.. (không trùng bộ seed đo 4200000 / 4300000 / 100000).
+# Đặc trưng giữ schema v1 như các vòng core (model .bin chạy được trong game không cần sửa C++).
+# Lưu ý: Bump của bot luật sân trái là chuyền cao cho mình, còn Bump sân phải trong lõi là phá bóng
+# qua lưới (GetBotClearBump) - model học "khi nào Bump" nhưng hệ quả ở sân phải khác.
+run_name: easy_bc_v1
+schema: v1
+data_dirs:
+  - F:/DoAnTotNghiep/SpikeMerged/Logs/easy_bc_v1
+agent: [player, opponent]
+targets: [action]
+frames_around_action: 20
+label_shift: 1
+
+train_on_controllers: [rule_bot]
+
+split:
+  group_by: match
+  dev_mode: none
+  dev_ratio: 0
+  holdout_ratio: 0
+  salt: spike-ai-split-v1
+seed: 42
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 14
+    min_samples_leaf: 10
