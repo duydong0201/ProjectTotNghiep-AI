@@ -1,0 +1,48 @@
+
+=== easy vs bot luat: 240 tran (240 tran xong toi 15), thang 1 = 0.4% [0.0%;1.2%], diem 58-3589 = 1.6% [0.9%;2.6%], TB 0.2-15.0, 2.7 cham/pha
+  GHI (58): ('bot', 'SpikeMedium(dat)', 'san trai') 33 (57%); ('bot', 'Serve', 'san trai') 14 (24%); ('doi thu', 'Bump', 'san trai') 7 (12%); ('doi thu', 'Bump', 'ngoai') 4 (7%)
+  MAT (3589): ('doi thu', 'Serve', 'san phai') 1777 (50%); ('doi thu', 'Bump', 'san phai') 1190 (33%); ('bot', 'Set', 'san phai') 420 (12%); ('bot', 'SpikeLight(dat)', 'san phai') 196 (5%); ('bot', 'Bump', 'san phai') 4 (0%); ('bot', 'Bump', 'ngoai') 2 (0%)
+  cu cua bot ep doi thu loi: {'Bump': 8, 'SpikeMedium(dat)': 2, 'Serve': 1}
+  hieu qua cu bot (dung/ghi/loi): Bump 2228/0/6; Set 788/0/420; SpikeLight(dat) 258/0/196; SpikeMedium(dat) 110/33/0; Serve 57/14/0
+
+=== medium vs bot luat: 240 tran (240 tran xong toi 15), thang 106 = 44.2% [37.9%;50.4%], diem 1881-2946 = 39.0% [35.6%;42.2%], TB 7.8-12.3, 3.5 cham/pha
+  GHI (1881): ('bot', 'Serve', 'san trai') 1151 (61%); ('bot', 'SpikeStrong(khong)', 'san trai') 285 (15%); ('bot', 'SpikeMedium(khong)', 'san trai') 206 (11%); ('doi thu', 'Bump', 'ngoai') 96 (5%); ('bot', 'SpikeMedium(dat)', 'san trai') 82 (4%); ('doi thu', 'Bump', 'san trai') 59 (3%); ('bot', 'SpikeStrong(dat)', 'san trai') 2 (0%)
+  MAT (2946): ('bot', 'Set', 'san phai') 1075 (36%); ('doi thu', 'Serve', 'san phai') 914 (31%); ('doi thu', 'Bump', 'san phai') 899 (31%); ('bot', 'Bump', 'san phai') 58 (2%)
+  cu cua bot ep doi thu loi: {'Serve': 47, 'Bump': 40, 'SpikeStrong(khong)': 39, 'SpikeMedium(khong)': 22, 'SpikeLight(khong)': 7}
+  hieu qua cu bot (dung/ghi/loi): Set 3602/0/1075; Bump 2073/0/58; Serve 1775/1151/0; SpikeMedium(khong) 467/206/0; SpikeStrong(khong) 456/285/0; SpikeLight(khong) 143/0/0; SpikeMedium(dat) 119/82/0; SpikeStrong(dat) 3/2/0
+
+=== hard vs bot luat: 240 tran (240 tran xong toi 15), thang 240 = 100.0% [100.0%;100.0%], diem 3600-18 = 99.5% [99.3%;99.7%], TB 15.0-0.1, 5.8 cham/pha
+  GHI (3600): ('bot', 'SpikeStrong(khong)', 'san trai') 1193 (33%); ('bot', 'SpikeMedium(khong)', 'san trai') 1157 (32%); ('bot', 'Serve', 'san trai') 581 (16%); ('doi thu', 'Bump', 'ngoai') 266 (7%); ('doi thu', 'Bump', 'san trai') 216 (6%); ('bot', 'SpikeMedium(dat)', 'san trai') 187 (5%)
+  MAT (18): ('bot', 'Set', 'san phai') 18 (100%)
+  cu cua bot ep doi thu loi: {'Serve': 215, 'SpikeLight(khong)': 173, 'SpikeMedium(khong)': 45, 'SpikeStrong(khong)': 37, 'SpikeMedium(dat)': 11, 'Bump': 1}
+  hieu qua cu bot (dung/ghi/loi): Serve 3360/581/0; Set 3084/0/18; SpikeMedium(khong) 1404/1157/0; SpikeStrong(khong) 1324/1193/0; SpikeLight(khong) 1312/0/0; SpikeMedium(dat) 263/187/0; Bump 176/0/0
+
+=== expert vs bot luat: 240 tran (240 tran xong toi 15), thang 240 = 100.0% [100.0%;100.0%], diem 3600-1 = 100.0% [99.9%;100.0%], TB 15.0-0.0, 6.3 cham/pha
+  GHI (3600): ('bot', 'SpikeMedium(khong)', 'san trai') 1371 (38%); ('bot', 'SpikeStrong(khong)', 'san trai') 829 (23%); ('bot', 'Serve', 'san trai') 658 (18%); ('doi thu', 'Bump', 'ngoai') 345 (10%); ('bot', 'SpikeMedium(dat)', 'san trai') 209 (6%); ('doi thu', 'Bump', 'san trai') 188 (5%)
+  MAT (1): ('bot', 'SpikeMedium(khong)', 'san phai') 1 (100%)
+  cu cua bot ep doi thu loi: {'SpikeLight(khong)': 206, 'Serve': 187, 'SpikeMedium(khong)': 102, 'Bump': 21, 'SpikeMedium(dat)': 10, 'SpikeStrong(khong)': 7}
+  hieu qua cu bot (dung/ghi/loi): Serve 3360/658/0; Set 3329/0/0; SpikeMedium(khong) 1827/1371/1; SpikeLight(khong) 1598/0/0; SpikeStrong(khong) 914/829/0; Bump 435/0/0; SpikeMedium(dat) 270/209/0
+
+=== easy vs chuyen gia: 240 tran (240 tran xong toi 15), thang 0 = 0.0% [0.0%;0.0%], diem 3-3600 = 0.1% [0.0%;0.2%], TB 0.0-15.0, 3.0 cham/pha
+  GHI (3): ('bot', 'SpikeMedium(dat)', 'san trai') 3 (100%)
+  MAT (3600): ('doi thu', 'Serve', 'san phai') 1771 (49%); ('doi thu', 'SpikeLight(khong)', 'san phai') 563 (16%); ('bot', 'Set', 'san phai') 379 (11%); ('bot', 'SpikeLight(dat)', 'san phai') 230 (6%); ('doi thu', 'SpikeStrong(khong)', 'san phai') 177 (5%); ('doi thu', 'SpikeMedium(khong)', 'san phai') 169 (5%); ('doi thu', 'SpikeStrong(dat)', 'san phai') 116 (3%); ('doi thu', 'SpikeLight(dat)', 'san phai') 103 (3%)
+  cu cua bot ep doi thu loi: {}
+  hieu qua cu bot (dung/ghi/loi): Bump 1954/0/39; Set 741/0/379; SpikeLight(dat) 295/0/230; SpikeMedium(dat) 73/3/0; Serve 3/0/0
+
+=== medium vs chuyen gia: 240 tran (240 tran xong toi 15), thang 0 = 0.0% [0.0%;0.0%], diem 0-3600 = 0.0% [0.0%;0.0%], TB 0.0-15.0, 4.7 cham/pha
+  GHI (0): 
+  MAT (3600): ('doi thu', 'Serve', 'san phai') 1080 (30%); ('bot', 'Set', 'san phai') 874 (24%); ('doi thu', 'SpikeStrong(khong)', 'san phai') 487 (14%); ('doi thu', 'SpikeLight(khong)', 'san phai') 484 (13%); ('doi thu', 'SpikeStrong(dat)', 'san phai') 211 (6%); ('doi thu', 'SpikeMedium(khong)', 'san phai') 140 (4%); ('bot', 'Bump', 'ngoai') 129 (4%); ('doi thu', 'SpikeLight(dat)', 'san phai') 103 (3%)
+  cu cua bot ep doi thu loi: {}
+  hieu qua cu bot (dung/ghi/loi): Bump 3029/0/129; Set 2888/0/874; SpikeStrong(khong) 258/0/0; SpikeMedium(khong) 229/0/0; SpikeMedium(dat) 25/0/0; SpikeLight(khong) 12/0/0
+
+=== hard vs chuyen gia: 240 tran (211 tran xong toi 15), thang 0 = 0.0% [0.0%;0.0%], diem 241-3550 = 6.4% [5.6%;7.1%], TB 1.0-14.8, 57.5 cham/pha
+  GHI (241): ('bot', 'SpikeMedium(dat)', 'san trai') 240 (100%); ('doi thu', 'SpikeMedium(dat)', 'san trai') 1 (0%)
+  MAT (3550): ('doi thu', 'SpikeStrong(khong)', 'san phai') 1436 (40%); ('bot', 'Bump', 'ngoai') 1071 (30%); ('doi thu', 'SpikeStrong(dat)', 'san phai') 851 (24%); ('bot', 'Set', 'san phai') 141 (4%); ('doi thu', 'SpikeMedium(khong)', 'san phai') 41 (1%); ('doi thu', 'SpikeMedium(dat)', 'san phai') 9 (0%); ('bot', 'Bump', 'san phai') 1 (0%)
+  cu cua bot ep doi thu loi: {'SpikeLight(khong)': 1}
+  hieu qua cu bot (dung/ghi/loi): Set 47017/0/141; SpikeStrong(khong) 23788/0/0; SpikeLight(khong) 12142/0/0; SpikeMedium(khong) 10907/0/0; Bump 5223/0/1072; SpikeMedium(dat) 4419/240/0; Serve 237/0/0
+
+=== expert vs chuyen gia: 240 tran (21 tran xong toi 15), thang 13 = 5.4% [2.9%;8.8%], diem 469-1691 = 21.7% [19.8%;23.8%], TB 2.0-7.0, 116.5 cham/pha
+  GHI (469): ('bot', 'SpikeMedium(dat)', 'san trai') 467 (100%); ('doi thu', 'SpikeStrong(dat)', 'san trai') 1 (0%); ('doi thu', 'SpikeMedium(dat)', 'san trai') 1 (0%)
+  MAT (1691): ('bot', 'Bump', 'ngoai') 494 (29%); ('doi thu', 'SpikeStrong(khong)', 'san phai') 491 (29%); ('doi thu', 'SpikeStrong(dat)', 'san phai') 436 (26%); ('doi thu', 'Serve', 'san phai') 214 (13%); ('bot', 'Set', 'san phai') 30 (2%); ('doi thu', 'SpikeMedium(dat)', 'san phai') 15 (1%); ('doi thu', 'SpikeMedium(khong)', 'san phai') 11 (1%)
+  cu cua bot ep doi thu loi: {'SpikeLight(khong)': 2}
+  hieu qua cu bot (dung/ghi/loi): Set 54105/0/30; SpikeStrong(khong) 25866/0/0; SpikeLight(khong) 14343/0/0; SpikeMedium(khong) 13905/0/0; SpikeMedium(dat) 6677/467/0; Bump 4585/0/494; Serve 414/0/0

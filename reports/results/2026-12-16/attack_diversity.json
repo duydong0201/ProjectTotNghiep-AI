@@ -1,0 +1,269 @@
+{
+ "easy": {
+  "matches": 240,
+  "spikes": 368,
+  "spikes_per_match": 1.5333333333333334,
+  "shot_entropy": 0.3404142808308837,
+  "shot_effective": 1.8403219168708422,
+  "zone_entropy": 0.5713060138563397,
+  "zone_effective": 2.5079898063332675,
+  "joint_entropy": 0.27034054632038046,
+  "joint_effective": 2.5079898063332675,
+  "repeat_rate": 0.6104651162790697,
+  "land_std": 307.80976666368844,
+  "direct_rate": 0.08967391304347826,
+  "zones": {
+   "giua": 82,
+   "khong qua luoi": 245,
+   "sau": 28,
+   "sat luoi": 13
+  },
+  "shots": {
+   "SpikeLight(dat)": {
+    "n": 258,
+    "share": 0.7010869565217391,
+    "direct_rate": 0.0,
+    "speed": 5.763571434961241,
+    "land_mean": 1545.5046350775194,
+    "land_std": 106.53248820147316,
+    "zones": {
+     "khong qua luoi": 245,
+     "sat luoi": 13
+    }
+   },
+   "SpikeMedium(dat)": {
+    "n": 110,
+    "share": 0.29891304347826086,
+    "direct_rate": 0.3,
+    "speed": 36.24218249545454,
+    "land_mean": 909.4765518727276,
+    "land_std": 82.09999493271702,
+    "zones": {
+     "giua": 82,
+     "sau": 28
+    }
+   }
+  }
+ },
+ "medium": {
+  "matches": 240,
+  "spikes": 1188,
+  "spikes_per_match": 4.95,
+  "shot_entropy": 0.6892669445468609,
+  "shot_effective": 3.438380496802779,
+  "zone_entropy": 0.5552047312162537,
+  "zone_effective": 2.4438325972883224,
+  "joint_entropy": 0.5469696830939653,
+  "joint_effective": 6.425997386508464,
+  "repeat_rate": 0.3445732349841939,
+  "land_std": 114.58418676503561,
+  "direct_rate": 0.484006734006734,
+  "zones": {
+   "sat luoi": 112,
+   "giua": 709,
+   "sau": 367
+  },
+  "shots": {
+   "SpikeLight(khong)": {
+    "n": 143,
+    "share": 0.12037037037037036,
+    "direct_rate": 0.0,
+    "speed": 6.049409135594405,
+    "land_mean": 1152.90459706993,
+    "land_std": 46.764282591383555,
+    "zones": {
+     "sat luoi": 107,
+     "giua": 36
+    }
+   },
+   "SpikeMedium(khong)": {
+    "n": 467,
+    "share": 0.3930976430976431,
+    "direct_rate": 0.4411134903640257,
+    "speed": 38.871905502997855,
+    "land_mean": 939.4895977815845,
+    "land_std": 98.19774820137201,
+    "zones": {
+     "giua": 310,
+     "sau": 152,
+     "sat luoi": 5
+    }
+   },
+   "SpikeMedium(dat)": {
+    "n": 119,
+    "share": 0.10016835016835017,
+    "direct_rate": 0.6890756302521008,
+    "speed": 36.67462170840335,
+    "land_mean": 871.003983579832,
+    "land_std": 97.58001118111157,
+    "zones": {
+     "sau": 86,
+     "giua": 33
+    }
+   },
+   "SpikeStrong(khong)": {
+    "n": 456,
+    "share": 0.3838383838383838,
+    "direct_rate": 0.625,
+    "speed": 68.19197303903509,
+    "land_mean": 941.0651443530701,
+    "land_std": 81.23185208938104,
+    "zones": {
+     "sau": 127,
+     "giua": 329
+    }
+   },
+   "SpikeStrong(dat)": {
+    "n": 3,
+    "share": 0.0025252525252525255,
+    "direct_rate": 0.6666666666666666,
+    "speed": 63.0,
+    "land_mean": 884.7180986666666,
+    "land_std": 16.900257394480125,
+    "zones": {
+     "sau": 2,
+     "giua": 1
+    }
+   }
+  }
+ },
+ "hard": {
+  "matches": 240,
+  "spikes": 4303,
+  "spikes_per_match": 17.929166666666667,
+  "shot_entropy": 0.7038191714859032,
+  "shot_effective": 3.529212171414068,
+  "zone_entropy": 0.6284935216792948,
+  "zone_effective": 2.749781080750566,
+  "joint_entropy": 0.549790372488171,
+  "joint_effective": 6.48794328576386,
+  "repeat_rate": 0.27836573960127986,
+  "land_std": 160.2110247241278,
+  "direct_rate": 0.5895886590750639,
+  "zones": {
+   "giua": 1378,
+   "sau": 2185,
+   "sat luoi": 740
+  },
+  "shots": {
+   "SpikeLight(khong)": {
+    "n": 1312,
+    "share": 0.3049035556588427,
+    "direct_rate": 0.0,
+    "speed": 5.5829409089634146,
+    "land_mean": 1133.2647765251522,
+    "land_std": 62.37981780587171,
+    "zones": {
+     "giua": 577,
+     "sat luoi": 735
+    }
+   },
+   "SpikeMedium(khong)": {
+    "n": 1404,
+    "share": 0.32628398791540786,
+    "direct_rate": 0.8240740740740741,
+    "speed": 38.716794569301996,
+    "land_mean": 809.800872420228,
+    "land_std": 94.5246956237638,
+    "zones": {
+     "giua": 280,
+     "sau": 1119,
+     "sat luoi": 5
+    }
+   },
+   "SpikeMedium(dat)": {
+    "n": 263,
+    "share": 0.061120148733441786,
+    "direct_rate": 0.7110266159695817,
+    "speed": 39.60958154258555,
+    "land_mean": 891.8698004030418,
+    "land_std": 85.43175999915893,
+    "zones": {
+     "giua": 129,
+     "sau": 134
+    }
+   },
+   "SpikeStrong(khong)": {
+    "n": 1324,
+    "share": 0.3076923076923077,
+    "direct_rate": 0.9010574018126888,
+    "speed": 70.34611284629909,
+    "land_mean": 859.0339649373112,
+    "land_std": 84.0095792805515,
+    "zones": {
+     "sau": 932,
+     "giua": 392
+    }
+   }
+  }
+ },
+ "expert": {
+  "matches": 240,
+  "spikes": 4609,
+  "spikes_per_match": 19.204166666666666,
+  "shot_entropy": 0.6815220606697432,
+  "shot_effective": 3.3909957359874516,
+  "zone_entropy": 0.6520060118976415,
+  "zone_effective": 2.8558319299329304,
+  "joint_entropy": 0.5318905756458702,
+  "joint_effective": 6.104735815839052,
+  "repeat_rate": 0.31700617990386815,
+  "land_std": 156.45003802325544,
+  "direct_rate": 0.522673031026253,
+  "zones": {
+   "giua": 1679,
+   "sau": 2022,
+   "sat luoi": 908
+  },
+  "shots": {
+   "SpikeLight(khong)": {
+    "n": 1598,
+    "share": 0.34671295291820353,
+    "direct_rate": 0.0,
+    "speed": 5.633030710788486,
+    "land_mean": 1131.303789063204,
+    "land_std": 62.279794340368575,
+    "zones": {
+     "giua": 690,
+     "sat luoi": 908
+    }
+   },
+   "SpikeMedium(khong)": {
+    "n": 1827,
+    "share": 0.396398351052289,
+    "direct_rate": 0.7504105090311987,
+    "speed": 39.82866947378216,
+    "land_mean": 843.5922653579639,
+    "land_std": 93.6226880575001,
+    "zones": {
+     "sau": 1310,
+     "giua": 517
+    }
+   },
+   "SpikeMedium(dat)": {
+    "n": 270,
+    "share": 0.0585810371013235,
+    "direct_rate": 0.774074074074074,
+    "speed": 43.45333224740742,
+    "land_mean": 953.3072627592595,
+    "land_std": 36.55650109180884,
+    "zones": {
+     "giua": 262,
+     "sau": 8
+    }
+   },
+   "SpikeStrong(khong)": {
+    "n": 914,
+    "share": 0.198307658928184,
+    "direct_rate": 0.9070021881838074,
+    "speed": 67.93143756597375,
+    "land_mean": 851.1401965929979,
+    "land_std": 94.12114935944587,
+    "zones": {
+     "giua": 210,
+     "sau": 704
+    }
+   }
+  }
+ }
+}

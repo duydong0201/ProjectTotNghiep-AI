@@ -1,0 +1,654 @@
+{
+ "easy vs bot luat": {
+  "matches": 240,
+  "finished": 240,
+  "wins": 39,
+  "win_rate": 0.1625,
+  "win_ci": [
+   0.11666666666666667,
+   0.2125
+  ],
+  "points_bot": 917,
+  "points_opp": 3320,
+  "share": 0.21642671701675714,
+  "share_ci": [
+   0.18404454547534796,
+   0.25000577100646354
+  ],
+  "avg_score": [
+   3.8208333333333333,
+   13.833333333333334
+  ],
+  "frames_per_match": 11642.633333333333,
+  "touches_per_rally": 5.042482888836441,
+  "won": {
+   "bot | Serve | san trai": 453,
+   "bot | SpikeMedium(dat) | san trai": 285,
+   "doi thu | Bump | san trai": 127,
+   "doi thu | Bump | ngoai": 52
+  },
+  "lost": {
+   "doi thu | Bump | san phai": 1172,
+   "doi thu | Serve | san phai": 846,
+   "bot | Set | san phai": 741,
+   "bot | SpikeLight(dat) | san phai": 473,
+   "bot | Bump | ngoai": 62,
+   "bot | Bump | san phai": 26
+  },
+  "forced_by_bot_shot": {
+   "Bump": 135,
+   "Serve": 28,
+   "SpikeMedium(dat)": 16
+  },
+  "bot_shot_eff": {
+   "Bump": {
+    "dung": 5366,
+    "ghi": 0,
+    "loi": 88
+   },
+   "Set": {
+    "dung": 2185,
+    "ghi": 0,
+    "loi": 741
+   },
+   "Serve": {
+    "dung": 878,
+    "ghi": 453,
+    "loi": 0
+   },
+   "SpikeLight(dat)": {
+    "dung": 851,
+    "ghi": 0,
+    "loi": 473
+   },
+   "SpikeMedium(dat)": {
+    "dung": 593,
+    "ghi": 285,
+    "loi": 0
+   }
+  },
+  "opp_touches": {
+   "Bump": 8133,
+   "Serve": 3359
+  }
+ },
+ "medium vs bot luat": {
+  "matches": 240,
+  "finished": 240,
+  "wins": 240,
+  "win_rate": 1.0,
+  "win_ci": [
+   1.0,
+   1.0
+  ],
+  "points_bot": 3600,
+  "points_opp": 13,
+  "share": 0.996401882092444,
+  "share_ci": [
+   0.994475138121547,
+   0.9980593290823399
+  ],
+  "avg_score": [
+   15.0,
+   0.05416666666666667
+  ],
+  "frames_per_match": 9804.591666666667,
+  "touches_per_rally": 6.039579296983116,
+  "won": {
+   "bot | SpikeMedium(dat) | san trai": 1762,
+   "bot | Serve | san trai": 539,
+   "bot | SpikeStrong(khong) | san trai": 474,
+   "bot | SpikeMedium(khong) | san trai": 348,
+   "doi thu | Bump | ngoai": 251,
+   "doi thu | Bump | san trai": 208,
+   "bot | SpikeStrong(dat) | san trai": 18
+  },
+  "lost": {
+   "bot | Set | san phai": 13
+  },
+  "forced_by_bot_shot": {
+   "Serve": 199,
+   "Bump": 89,
+   "SpikeMedium(khong)": 60,
+   "SpikeMedium(dat)": 45,
+   "SpikeStrong(khong)": 38,
+   "SpikeLight(khong)": 26,
+   "SpikeStrong(dat)": 2
+  },
+  "bot_shot_eff": {
+   "Set": {
+    "dung": 3375,
+    "ghi": 0,
+    "loi": 13
+   },
+   "Serve": {
+    "dung": 3360,
+    "ghi": 539,
+    "loi": 0
+   },
+   "SpikeMedium(dat)": {
+    "dung": 2000,
+    "ghi": 1762,
+    "loi": 0
+   },
+   "Bump": {
+    "dung": 891,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(khong)": {
+    "dung": 627,
+    "ghi": 348,
+    "loi": 0
+   },
+   "SpikeStrong(khong)": {
+    "dung": 561,
+    "ghi": 474,
+    "loi": 0
+   },
+   "SpikeLight(khong)": {
+    "dung": 417,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeStrong(dat)": {
+    "dung": 21,
+    "ghi": 18,
+    "loi": 0
+   }
+  },
+  "opp_touches": {
+   "Bump": 10316,
+   "Serve": 253
+  }
+ },
+ "hard vs bot luat": {
+  "matches": 240,
+  "finished": 240,
+  "wins": 240,
+  "win_rate": 1.0,
+  "win_ci": [
+   1.0,
+   1.0
+  ],
+  "points_bot": 3600,
+  "points_opp": 18,
+  "share": 0.9950248756218906,
+  "share_ci": [
+   0.9928295642581357,
+   0.997229916897507
+  ],
+  "avg_score": [
+   15.0,
+   0.075
+  ],
+  "frames_per_match": 9066.845833333333,
+  "touches_per_rally": 5.813432835820896,
+  "won": {
+   "bot | SpikeStrong(khong) | san trai": 1193,
+   "bot | SpikeMedium(khong) | san trai": 1157,
+   "bot | Serve | san trai": 581,
+   "doi thu | Bump | ngoai": 266,
+   "doi thu | Bump | san trai": 216,
+   "bot | SpikeMedium(dat) | san trai": 187
+  },
+  "lost": {
+   "bot | Set | san phai": 18
+  },
+  "forced_by_bot_shot": {
+   "Serve": 215,
+   "SpikeLight(khong)": 173,
+   "SpikeMedium(khong)": 45,
+   "SpikeStrong(khong)": 37,
+   "SpikeMedium(dat)": 11,
+   "Bump": 1
+  },
+  "bot_shot_eff": {
+   "Serve": {
+    "dung": 3360,
+    "ghi": 581,
+    "loi": 0
+   },
+   "Set": {
+    "dung": 3084,
+    "ghi": 0,
+    "loi": 18
+   },
+   "SpikeMedium(khong)": {
+    "dung": 1404,
+    "ghi": 1157,
+    "loi": 0
+   },
+   "SpikeStrong(khong)": {
+    "dung": 1324,
+    "ghi": 1193,
+    "loi": 0
+   },
+   "SpikeLight(khong)": {
+    "dung": 1312,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(dat)": {
+    "dung": 263,
+    "ghi": 187,
+    "loi": 0
+   },
+   "Bump": {
+    "dung": 176,
+    "ghi": 0,
+    "loi": 0
+   }
+  },
+  "opp_touches": {
+   "Bump": 9852,
+   "Serve": 258
+  }
+ },
+ "expert vs bot luat": {
+  "matches": 240,
+  "finished": 240,
+  "wins": 240,
+  "win_rate": 1.0,
+  "win_ci": [
+   1.0,
+   1.0
+  ],
+  "points_bot": 3600,
+  "points_opp": 1,
+  "share": 0.9997222993612885,
+  "share_ci": [
+   0.9991673605328892,
+   1.0
+  ],
+  "avg_score": [
+   15.0,
+   0.004166666666666667
+  ],
+  "frames_per_match": 9745.2125,
+  "touches_per_rally": 6.269647320188836,
+  "won": {
+   "bot | SpikeMedium(khong) | san trai": 1371,
+   "bot | SpikeStrong(khong) | san trai": 829,
+   "bot | Serve | san trai": 658,
+   "doi thu | Bump | ngoai": 345,
+   "bot | SpikeMedium(dat) | san trai": 209,
+   "doi thu | Bump | san trai": 188
+  },
+  "lost": {
+   "bot | SpikeMedium(khong) | san phai": 1
+  },
+  "forced_by_bot_shot": {
+   "SpikeLight(khong)": 206,
+   "Serve": 187,
+   "SpikeMedium(khong)": 102,
+   "Bump": 21,
+   "SpikeMedium(dat)": 10,
+   "SpikeStrong(khong)": 7
+  },
+  "bot_shot_eff": {
+   "Serve": {
+    "dung": 3360,
+    "ghi": 658,
+    "loi": 0
+   },
+   "Set": {
+    "dung": 3329,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(khong)": {
+    "dung": 1827,
+    "ghi": 1371,
+    "loi": 1
+   },
+   "SpikeLight(khong)": {
+    "dung": 1598,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeStrong(khong)": {
+    "dung": 914,
+    "ghi": 829,
+    "loi": 0
+   },
+   "Bump": {
+    "dung": 435,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(dat)": {
+    "dung": 270,
+    "ghi": 209,
+    "loi": 0
+   }
+  },
+  "opp_touches": {
+   "Bump": 10603,
+   "Serve": 241
+  }
+ },
+ "easy vs chuyen gia": {
+  "matches": 240,
+  "finished": 240,
+  "wins": 0,
+  "win_rate": 0.0,
+  "win_ci": [
+   0.0,
+   0.0
+  ],
+  "points_bot": 12,
+  "points_opp": 3600,
+  "share": 0.0033222591362126247,
+  "share_ci": [
+   0.0016638935108153079,
+   0.005250069079856314
+  ],
+  "avg_score": [
+   0.05,
+   15.0
+  ],
+  "frames_per_match": 7526.6125,
+  "touches_per_rally": 5.157530454042082,
+  "won": {
+   "bot | SpikeMedium(dat) | san trai": 12
+  },
+  "lost": {
+   "doi thu | Serve | san phai": 764,
+   "bot | Set | san phai": 555,
+   "doi thu | SpikeStrong(khong) | san phai": 540,
+   "bot | SpikeLight(dat) | san phai": 478,
+   "doi thu | SpikeLight(khong) | san phai": 367,
+   "doi thu | SpikeMedium(khong) | san phai": 338,
+   "doi thu | SpikeStrong(dat) | san phai": 220,
+   "bot | Bump | ngoai": 173,
+   "doi thu | SpikeMedium(dat) | san phai": 90,
+   "doi thu | SpikeLight(dat) | san phai": 75
+  },
+  "forced_by_bot_shot": {},
+  "bot_shot_eff": {
+   "Bump": {
+    "dung": 3936,
+    "ghi": 0,
+    "loi": 173
+   },
+   "Set": {
+    "dung": 1573,
+    "ghi": 0,
+    "loi": 555
+   },
+   "SpikeLight(dat)": {
+    "dung": 759,
+    "ghi": 0,
+    "loi": 478
+   },
+   "SpikeMedium(dat)": {
+    "dung": 299,
+    "ghi": 12,
+    "loi": 0
+   },
+   "Serve": {
+    "dung": 12,
+    "ghi": 0,
+    "loi": 0
+   }
+  },
+  "opp_touches": {
+   "Set": 4062,
+   "Serve": 3600,
+   "SpikeLight(khong)": 1925,
+   "SpikeLight(dat)": 675,
+   "SpikeStrong(khong)": 630,
+   "SpikeMedium(khong)": 530,
+   "SpikeStrong(dat)": 457,
+   "SpikeMedium(dat)": 171
+  }
+ },
+ "medium vs chuyen gia": {
+  "matches": 240,
+  "finished": 240,
+  "wins": 0,
+  "win_rate": 0.0,
+  "win_ci": [
+   0.0,
+   0.0
+  ],
+  "points_bot": 0,
+  "points_opp": 3600,
+  "share": 0.0,
+  "share_ci": [
+   0.0,
+   0.0
+  ],
+  "avg_score": [
+   0.0,
+   15.0
+  ],
+  "frames_per_match": 14818.079166666666,
+  "touches_per_rally": 12.412222222222223,
+  "won": {},
+  "lost": {
+   "bot | Bump | ngoai": 1244,
+   "doi thu | SpikeStrong(khong) | san phai": 1176,
+   "doi thu | SpikeStrong(dat) | san phai": 556,
+   "doi thu | SpikeMedium(khong) | san phai": 377,
+   "doi thu | SpikeMedium(dat) | san phai": 247
+  },
+  "forced_by_bot_shot": {},
+  "bot_shot_eff": {
+   "Bump": {
+    "dung": 11076,
+    "ghi": 0,
+    "loi": 1244
+   },
+   "Set": {
+    "dung": 5629,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeStrong(khong)": {
+    "dung": 724,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(khong)": {
+    "dung": 672,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(dat)": {
+    "dung": 116,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeLight(khong)": {
+    "dung": 63,
+    "ghi": 0,
+    "loi": 0
+   }
+  },
+  "opp_touches": {
+   "Set": 11373,
+   "SpikeLight(khong)": 4192,
+   "Serve": 3600,
+   "SpikeStrong(khong)": 3544,
+   "SpikeStrong(dat)": 1779,
+   "SpikeLight(dat)": 914,
+   "SpikeMedium(khong)": 694,
+   "SpikeMedium(dat)": 308
+  }
+ },
+ "hard vs chuyen gia": {
+  "matches": 240,
+  "finished": 211,
+  "wins": 0,
+  "win_rate": 0.0,
+  "win_ci": [
+   0.0,
+   0.0
+  ],
+  "points_bot": 241,
+  "points_opp": 3550,
+  "share": 0.06357161698760222,
+  "share_ci": [
+   0.05631162566175118,
+   0.07081305483680185
+  ],
+  "avg_score": [
+   1.0041666666666667,
+   14.791666666666666
+  ],
+  "frames_per_match": 42853.34166666667,
+  "touches_per_rally": 57.54365602743339,
+  "won": {
+   "bot | SpikeMedium(dat) | san trai": 240,
+   "doi thu | SpikeMedium(dat) | san trai": 1
+  },
+  "lost": {
+   "doi thu | SpikeStrong(khong) | san phai": 1436,
+   "bot | Bump | ngoai": 1071,
+   "doi thu | SpikeStrong(dat) | san phai": 851,
+   "bot | Set | san phai": 141,
+   "doi thu | SpikeMedium(khong) | san phai": 41,
+   "doi thu | SpikeMedium(dat) | san phai": 9,
+   "bot | Bump | san phai": 1
+  },
+  "forced_by_bot_shot": {
+   "SpikeLight(khong)": 1
+  },
+  "bot_shot_eff": {
+   "Set": {
+    "dung": 47017,
+    "ghi": 0,
+    "loi": 141
+   },
+   "SpikeStrong(khong)": {
+    "dung": 23788,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeLight(khong)": {
+    "dung": 12142,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(khong)": {
+    "dung": 10907,
+    "ghi": 0,
+    "loi": 0
+   },
+   "Bump": {
+    "dung": 5223,
+    "ghi": 0,
+    "loi": 1072
+   },
+   "SpikeMedium(dat)": {
+    "dung": 4419,
+    "ghi": 240,
+    "loi": 0
+   },
+   "Serve": {
+    "dung": 237,
+    "ghi": 0,
+    "loi": 0
+   }
+  },
+  "opp_touches": {
+   "Set": 55127,
+   "SpikeLight(khong)": 18423,
+   "SpikeStrong(khong)": 14051,
+   "SpikeStrong(dat)": 13272,
+   "SpikeMedium(khong)": 4791,
+   "SpikeLight(dat)": 3757,
+   "Serve": 3554,
+   "SpikeMedium(dat)": 1440
+  }
+ },
+ "expert vs chuyen gia": {
+  "matches": 240,
+  "finished": 21,
+  "wins": 13,
+  "win_rate": 0.05416666666666667,
+  "win_ci": [
+   0.029166666666666667,
+   0.0875
+  ],
+  "points_bot": 469,
+  "points_opp": 1691,
+  "share": 0.21712962962962962,
+  "share_ci": [
+   0.19769969049926533,
+   0.2380758691152682
+  ],
+  "avg_score": [
+   1.9541666666666666,
+   7.045833333333333
+  ],
+  "frames_per_match": 52659.45416666667,
+  "touches_per_rally": 116.45833333333333,
+  "won": {
+   "bot | SpikeMedium(dat) | san trai": 467,
+   "doi thu | SpikeStrong(dat) | san trai": 1,
+   "doi thu | SpikeMedium(dat) | san trai": 1
+  },
+  "lost": {
+   "bot | Bump | ngoai": 494,
+   "doi thu | SpikeStrong(khong) | san phai": 491,
+   "doi thu | SpikeStrong(dat) | san phai": 436,
+   "doi thu | Serve | san phai": 214,
+   "bot | Set | san phai": 30,
+   "doi thu | SpikeMedium(dat) | san phai": 15,
+   "doi thu | SpikeMedium(khong) | san phai": 11
+  },
+  "forced_by_bot_shot": {
+   "SpikeLight(khong)": 2
+  },
+  "bot_shot_eff": {
+   "Set": {
+    "dung": 54105,
+    "ghi": 0,
+    "loi": 30
+   },
+   "SpikeStrong(khong)": {
+    "dung": 25866,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeLight(khong)": {
+    "dung": 14343,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(khong)": {
+    "dung": 13905,
+    "ghi": 0,
+    "loi": 0
+   },
+   "SpikeMedium(dat)": {
+    "dung": 6677,
+    "ghi": 467,
+    "loi": 0
+   },
+   "Bump": {
+    "dung": 4585,
+    "ghi": 0,
+    "loi": 494
+   },
+   "Serve": {
+    "dung": 414,
+    "ghi": 0,
+    "loi": 0
+   }
+  },
+  "opp_touches": {
+   "Set": 64690,
+   "SpikeLight(khong)": 20573,
+   "SpikeStrong(khong)": 18055,
+   "SpikeStrong(dat)": 14632,
+   "SpikeMedium(khong)": 6310,
+   "SpikeLight(dat)": 3926,
+   "Serve": 1746,
+   "SpikeMedium(dat)": 1723
+  }
+ }
+}

@@ -5,6 +5,38 @@
 
 ---
 
+## [2026-12-16]
+
+| Member | Task | Status | Output / Bằng chứng | Time |
+|---|---|---|---|---|
+| Claude | Đo độ đa dạng cú tấn công của 3 mức bot (+ Expert) | Done | `scripts/measure_attack_diversity.py`, 960 trận vs bot luật. Entropy loại cú (/6): Easy 0,34 / Medium 0,69 / Hard 0,70 / Expert 0,68. Cú đập/trận: 1,5 / 5,0 / 17,9 / 19,2. Lặp cùng loại: 61 / 35 / 28 / 32%. 95% cú đập nhẹ dưới đất của Easy không qua lưới; cú nhẹ trên không không bao giờ ghi điểm trực tiếp. [reports/results/2026-12-16/da-dang-cu-tan-cong.md](reports/results/2026-12-16/da-dang-cu-tan-cong.md) | - |
+
+---
+
+## [2026-12-15]
+
+| Member | Task | Status | Output / Bằng chứng | Time |
+|---|---|---|---|---|
+| Claude | Đo M1 (3 mức bot tách bạch) | Done | `scripts/measure_m1.py`. Đấu trực tiếp có đổi sân không dùng được, vì core xử lý hai sân khác nhau. Đo trên 1.200 người chơi giả lập: bot ghi Easy 33,6% / Medium 55,8% / Hard 77,3% số điểm | - |
+| Claude | Bot **Expert** trên core mới | Done | `models/expert_core_v1_k6s2_20261215/` (1,2 MB). Gặp chuyên gia: 22,1% điểm (Hard 7,2%). 300 người chơi giả lập: 81,7% (Hard 75,3%); kiểm lại trên 300 người khác: 83,9% (Hard 78,3%). DAgger cộng dồn (`scripts/train_expert_core.py`) chỉ lên 8,3% rồi dừng ở vòng 6, nghi hết RAM | - |
+| Claude | Đo 4 bot gặp bot luật và chuyên gia theo từng cú | Done | `scripts/measure_bots.py`, 1.920 trận. Thắng bot luật: Easy 16,2%, Medium / Hard / Expert 100%. Gặp chuyên gia, chỉ Expert thắng được (5,4% số trận, 21,7% điểm). [reports/results/2026-12-15/bots-4-muc.md](reports/results/2026-12-15/bots-4-muc.md) | - |
+| Claude | Làm yếu Medium (thắng bot luật ~100/240) và Easy | Done | Repo game `Source/AI/BotProfile.h`: `medium` `missProb` 0,30, `easy_weak` 0,50. Vs bot luật: Medium **106/240**, Easy 1/240. 1.200 người chơi giả lập: Easy 20,9 / Medium 31,8 / Hard 77,2% điểm. [bots-4-muc.md mục 6](reports/results/2026-12-15/bots-4-muc.md) | - |
+| Claude | Train lại model đánh giá trên dữ liệu mới | Kết quả âm | `models/skill_eval_v1_20261215-230004`, RF test macro-F1 0,699: **không đạt M2** (bản cũ 0,851). Easy và Medium quá gần nhau | - |
+
+**Tổng kết ngày:** Đã có đủ 4 mức bot trên core mới, xếp theo % điểm trước người chơi giả lập: 34 → 56 → 77
+→ 82–84%. Bot luật không còn phân biệt được 3 mức trên (đều 15–0). Gặp chuyên gia, mọi cú đập trên không
+đều bị đỡ, chỉ SpikeMedium dưới đất ghi được điểm. Điểm yếu lớn nhất:
+- Hard tự Bump ra ngoài 20,5% số lần đỡ;
+- Expert bị giao bóng ăn điểm 214 lần.
+
+Tối cùng ngày, Medium bị làm yếu theo yêu cầu để thắng bot luật ~100/240 trận, và Easy yếu theo. Thang mới
+trước người chơi giả lập là 21 → 32 → 77 → 82–84%. Đổi lại, model đánh giá không còn đạt M2 (0,699).
+
+Việc tiếp theo:
+- chọn lại cách cân bằng Easy/Medium, hoặc sửa nhãn đánh giá;
+- đưa model vào DLL / Unity (cần API nạp model);
+- sửa định nghĩa M1 trong quyển.
+
 ## [2026-11-07]
 
 | Member | Task | Status | Output / Bằng chứng | Time |

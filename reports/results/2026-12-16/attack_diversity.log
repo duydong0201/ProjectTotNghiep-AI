@@ -1,0 +1,23 @@
+
+== easy: 240 tran, 368 cu dap (1.5/tran), entropy loai 0.34 (~1.8 loai), vung 0.57 (~2.5), loai x vung 0.27 (~2.5/30), lap 61.0%, ghi truc tiep 9.0%
+   SpikeLight(dat)         258  70.1%  ghi  0.0%  toc do   5.8  roi   1546+- 107  sau=0% giua=0% sat luoi=5% ngoai=0% khong qua luoi=95%
+   SpikeMedium(dat)        110  29.9%  ghi 30.0%  toc do  36.2  roi    909+-  82  sau=25% giua=75% sat luoi=0% ngoai=0% khong qua luoi=0%
+
+== medium: 240 tran, 1188 cu dap (5.0/tran), entropy loai 0.69 (~3.4 loai), vung 0.56 (~2.4), loai x vung 0.55 (~6.4/30), lap 34.5%, ghi truc tiep 48.4%
+   SpikeMedium(khong)      467  39.3%  ghi 44.1%  toc do  38.9  roi    939+-  98  sau=33% giua=66% sat luoi=1% ngoai=0% khong qua luoi=0%
+   SpikeStrong(khong)      456  38.4%  ghi 62.5%  toc do  68.2  roi    941+-  81  sau=28% giua=72% sat luoi=0% ngoai=0% khong qua luoi=0%
+   SpikeLight(khong)       143  12.0%  ghi  0.0%  toc do   6.0  roi   1153+-  47  sau=0% giua=25% sat luoi=75% ngoai=0% khong qua luoi=0%
+   SpikeMedium(dat)        119  10.0%  ghi 68.9%  toc do  36.7  roi    871+-  98  sau=72% giua=28% sat luoi=0% ngoai=0% khong qua luoi=0%
+   SpikeStrong(dat)          3   0.3%  ghi 66.7%  toc do  63.0  roi    885+-  17  sau=67% giua=33% sat luoi=0% ngoai=0% khong qua luoi=0%
+
+== hard: 240 tran, 4303 cu dap (17.9/tran), entropy loai 0.70 (~3.5 loai), vung 0.63 (~2.7), loai x vung 0.55 (~6.5/30), lap 27.8%, ghi truc tiep 59.0%
+   SpikeMedium(khong)     1404  32.6%  ghi 82.4%  toc do  38.7  roi    810+-  95  sau=80% giua=20% sat luoi=0% ngoai=0% khong qua luoi=0%
+   SpikeStrong(khong)     1324  30.8%  ghi 90.1%  toc do  70.3  roi    859+-  84  sau=70% giua=30% sat luoi=0% ngoai=0% khong qua luoi=0%
+   SpikeLight(khong)      1312  30.5%  ghi  0.0%  toc do   5.6  roi   1133+-  62  sau=0% giua=44% sat luoi=56% ngoai=0% khong qua luoi=0%
+   SpikeMedium(dat)        263   6.1%  ghi 71.1%  toc do  39.6  roi    892+-  85  sau=51% giua=49% sat luoi=0% ngoai=0% khong qua luoi=0%
+
+== expert: 240 tran, 4609 cu dap (19.2/tran), entropy loai 0.68 (~3.4 loai), vung 0.65 (~2.9), loai x vung 0.53 (~6.1/30), lap 31.7%, ghi truc tiep 52.3%
+   SpikeMedium(khong)     1827  39.6%  ghi 75.0%  toc do  39.8  roi    844+-  94  sau=72% giua=28% sat luoi=0% ngoai=0% khong qua luoi=0%
+   SpikeLight(khong)      1598  34.7%  ghi  0.0%  toc do   5.6  roi   1131+-  62  sau=0% giua=43% sat luoi=57% ngoai=0% khong qua luoi=0%
+   SpikeStrong(khong)      914  19.8%  ghi 90.7%  toc do  67.9  roi    851+-  94  sau=77% giua=23% sat luoi=0% ngoai=0% khong qua luoi=0%
+   SpikeMedium(dat)        270   5.9%  ghi 77.4%  toc do  43.5  roi    953+-  37  sau=3% giua=97% sat luoi=0% ngoai=0% khong qua luoi=0%
