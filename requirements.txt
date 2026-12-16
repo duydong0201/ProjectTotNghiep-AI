@@ -11,3 +11,4 @@ matplotlib>=3.8
 # torch>=2.3
 # skl2onnx>=1.16
 # onnxruntime>=1.18
+# firebase-admin>=6.5   # chỉ cho scripts/pull_firestore_matches.py (tải log trận từ Firestore)

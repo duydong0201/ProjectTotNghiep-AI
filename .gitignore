@@ -23,3 +23,7 @@ exports/**
 .idea/
 .DS_Store
 Thumbs.db
+
+# Khoá bí mật (service account Firebase / Google Cloud): KHÔNG BAO GIỜ commit, để ngoài repo.
+*firebase-adminsdk*.json
+*service-account*.json

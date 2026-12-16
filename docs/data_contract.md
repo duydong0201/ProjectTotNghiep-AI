@@ -141,3 +141,46 @@ void DatasetLogger::WriteFrame(int frame, float dtMs, ComponentStorage* s, Inten
 - `game_version` có đuôi `-runner`;
 - nằm ở `Logs/auto/`, KHÔNG trộn với `Logs/v1` (dữ liệu người chơi). Config nào muốn dùng phải ghi rõ
   thư mục này trong `data_dirs` (xem `configs/selfplay_v1.yaml`, ADR-014).
+
+## Log trận người chơi trên Firebase (Firestore `matches`, từ 13/12/2026)
+
+Bản game Unity gửi mỗi trận lên collection `matches` của project Firebase `the-spike-99bb9`.
+Đây là log **thao tác**, không phải log 53 cột: mỗi phần tử có dạng
+`{"Frame": 140, "Player": {"Action": "PrepareAttackServe", "Move": "None"}, "Bot": {...}}`,
+`Action` là tên trong `FinalIntent`, `Move` là `None/Left/Right`. Đó cũng là định dạng đầu vào của
+`ReplayRunner` (repo game), nên mô phỏng lại trận trên core sẽ sinh được log 53 cột.
+
+| Trường | Ý nghĩa |
+|---|---|
+| `Actions` | mảng thao tác (định dạng từ 14/12). Định dạng 13/12 để thao tác ở subcollection `packets` |
+| `Start` / `StartData` | chỉ số đầu trận `{Player, Bot: {atk, def, speed, jump}}` |
+| `End` / `EndData` | tỉ số `{Player, Bot: {score}}` |
+| `part_index`, `has_more_parts` | trận dài chia thành `<id>`, `<id>_p2`...; phải ghép lại |
+| `mode` | `PvE` (người với bot) hoặc `PvP` |
+| `user_id` | Firebase UID của người chơi (dùng làm `player_id`) |
+
+Tải và đổi sang file replay (key service account để ngoài repo):
+
+```text
+pip install firebase-admin
+$env:GOOGLE_APPLICATION_CREDENTIALS = "<đường dẫn key ngoài repo>"
+python scripts/pull_firestore_matches.py      # -> data/raw/firestore/{raw,replay,index.csv}
+```
+
+Giới hạn hiện tại (15/12/2026): log trận người chơi **chưa mô phỏng lại khớp**. Thử 4 trận PvE, tỉ số khi
+mô phỏng lại đều khác tỉ số ghi nhận, lệch từ pha bóng đầu. Phía game cần gửi thêm:
+1. `seed` đã truyền cho `Sim_SeedRandom` trước trận. Lấy `Frame` theo tick của core **không thay được seed**:
+   core dùng `std::rand` cho thời gian chờ, slow-mo, đỡ vỡ và lựa chọn đánh của bot luật;
+2. thao tác của **bot** lấy từ `IntentStorage` sau khi AI quyết định (hiện gần như không có), nên kèm `MoveX`;
+3. `Frame` bằng `Sim_GetTick()`;
+4. cấu hình trận: `keep_slowmo`, `spike_assist`, `game_version`, `bot_level`, `bot_model`.
+Chưa có những thứ này thì chỉ dùng log Firebase để thống kê thao tác người chơi, không dùng để train.
+
+Đường dữ liệu phía AI đã kiểm chứng đầu-cuối (15/12/2026): MatchRunner đánh 1 trận seed 4242, đẩy lên
+Firestore đúng định dạng trên (`mode = "TEST"`, `user_id = "TEST_AI"`, 2 phần, đủ các trường), tải về bằng
+`pull_firestore_matches.py`, mô phỏng lại bằng `ReplayRunner --tail 600`:
+
+| Trường hợp | Tỉ số (gốc 0-15) | Thao tác lệch | Log 53 cột so với gốc |
+|---|---|---|---|
+| có `seed` | 0-15 | 0 | giống từng byte |
+| bỏ `seed` | 0-14 | 52 người + 8.516 bot, từ frame 165 | khác |
